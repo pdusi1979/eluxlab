@@ -3,8 +3,9 @@
 # install-sgw.sh
 #
 # cloud-init script for the Scout Cloud Gateway VM. Runs once at first boot.
-# Installs OS prerequisites (Java, certbot, basic tools) and leaves the
-# machine ready for you to upload and install the Scout Gateway DEB.
+# Installs OS updates first, then all prerequisite packages required for
+# Scout Cloud Gateway operations, and leaves the machine ready for the
+# Scout Gateway DEB installation.
 #
 # Error handling:
 #   - set -euo pipefail: any unhandled error or undefined var aborts.
@@ -53,11 +54,36 @@ log "Updating apt cache"
 export DEBIAN_FRONTEND=noninteractive
 apt_retry apt-get update -y
 
-log "Installing base packages"
+log "Applying Ubuntu package upgrades"
+apt_retry apt-get upgrade -y
+
+log "Installing repository bootstrap packages"
 apt_retry apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
     gnupg \
+    lsb-release \
+    apt-transport-https
+
+log "Configuring NodeSource repository (latest LTS)"
+curl -fsSL https://deb.nodesource.com/setup_lts.x | bash -
+
+log "Configuring MongoDB repository (mongodb-org latest for Ubuntu 22.04)"
+curl -fsSL https://pgp.mongodb.com/server-8.0.asc | gpg --dearmor -o /usr/share/keyrings/mongodb-server-8.0.gpg
+echo "deb [ signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/8.0 multiverse" > /etc/apt/sources.list.d/mongodb-org-8.0.list
+
+log "Refreshing apt cache after repository setup"
+apt_retry apt-get update -y
+
+log "Installing prerequisite packages"
+apt_retry apt-get install -y --no-install-recommends \
+    mongodb-org \
+    nginx \
+    openvpn \
+    nodejs \
+    moreutils \
+    logrotate \
+    zip \
     openjdk-17-jre-headless \
     ufw \
     certbot \
@@ -67,6 +93,10 @@ apt_retry apt-get install -y --no-install-recommends \
 
 log "Enabling time sync"
 systemctl enable --now chrony
+
+log "Enabling MongoDB and NGINX services"
+systemctl enable --now mongod
+systemctl enable --now nginx
 
 log "Configuring UFW (allow SSH, HTTP, HTTPS only)"
 # NSG already filters at the Azure layer; UFW is defence in depth.

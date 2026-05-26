@@ -36,6 +36,7 @@ resource "azurerm_windows_virtual_machine" "scout" {
   admin_username        = var.admin_username
   admin_password        = local.effective_admin_password
   network_interface_ids = [azurerm_network_interface.scout.id]
+  patch_mode            = "AutomaticByPlatform"
   tags                  = var.tags
 
   source_image_reference {
@@ -56,32 +57,27 @@ resource "azurerm_windows_virtual_machine" "scout" {
   }
 }
 
-resource "azurerm_virtual_machine_extension" "scout_join" {
-  name                       = "domain-join"
-  virtual_machine_id         = azurerm_windows_virtual_machine.scout.id
-  publisher                  = "Microsoft.Compute"
-  type                       = "CustomScriptExtension"
-  type_handler_version       = "1.10"
-  auto_upgrade_minor_version = true
+resource "azurerm_virtual_machine_run_command" "scout_join" {
+  name               = "domain-join-rc"
+  location           = azurerm_resource_group.this.location
+  virtual_machine_id = azurerm_windows_virtual_machine.scout.id
 
-  protected_settings = jsonencode({
-    commandToExecute = format(
-      "powershell -ExecutionPolicy Unrestricted -EncodedCommand %s",
-      base64encode(templatefile("${path.module}/scripts/join-domain.ps1", {
-        domain_name                         = var.domain_name
-        domain_netbios_name                 = var.domain_netbios_name
-        admin_username                      = var.admin_username
-        admin_password                      = local.effective_admin_password
-        scout_ou_root_name                  = local.scout_ou_root_name
-        scout_servers_ou_name               = local.scout_servers_ou_name
-        scout_install_service_sam           = local.scout_install_service_sam
-        scout_server_local_admins_group_sam = local.scout_server_local_admins_group_sam
-      }))
-    )
-  })
+  source {
+    script = templatefile("${path.module}/scripts/join-domain.ps1", {
+      domain_name                         = var.domain_name
+      domain_netbios_name                 = var.domain_netbios_name
+      dc_private_ip                       = local.ip_dc
+      admin_username                      = var.admin_username
+      admin_password                      = local.effective_admin_password
+      scout_ou_root_name                  = local.scout_ou_root_name
+      scout_servers_ou_name               = local.scout_servers_ou_name
+      scout_install_service_sam           = local.scout_install_service_sam
+      scout_server_local_admins_group_sam = local.scout_server_local_admins_group_sam
+    })
+  }
 
   # Hard dependency: DC must be promoted before this VM tries to join.
-  depends_on = [azurerm_virtual_machine_extension.dc_promote]
+  depends_on = [azurerm_virtual_machine_run_command.dc_promote]
 
   timeouts {
     create = "30m"

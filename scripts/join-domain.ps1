@@ -7,6 +7,7 @@
   Template vars:
     ${domain_name}    e.g. lab.local
         ${domain_netbios_name}  e.g. LAB
+    ${dc_private_ip}  DC private IP used for authoritative DNS/LDAP readiness checks
     ${admin_username} domain admin (same as local admin pre-join)
     ${admin_password} password
         ${scout_ou_root_name}
@@ -109,17 +110,18 @@ try {
         exit 0
     }
 
-    # ---- Wait for the domain controller's DNS to answer ---------------------
-    Write-Step "Waiting for DNS resolution of '${domain_name}'"
-    $maxAttempts = 20
+    # ---- Wait for the domain controller DNS and LDAP services ----------------
+    Write-Step "Waiting for DNS resolution of '${domain_name}' from DC ${dc_private_ip}"
+    $maxAttempts = 40
     $attempt = 0
     $resolved = $false
     while ($attempt -lt $maxAttempts -and -not $resolved) {
         $attempt++
         try {
-            $r = Resolve-DnsName -Name '${domain_name}' -Type A -ErrorAction Stop
+            $r = Resolve-DnsName -Name '${domain_name}' -Type A -Server '${dc_private_ip}' -ErrorAction Stop
             if ($r) {
-                Write-Step "Resolved '${domain_name}' -> $($r[0].IPAddress) on attempt $attempt"
+                $ips = ($r | Where-Object { $_.IPAddress } | Select-Object -ExpandProperty IPAddress)
+                Write-Step "Resolved '${domain_name}' -> $($ips -join ',') on attempt $attempt"
                 $resolved = $true
             }
         } catch {
@@ -131,15 +133,54 @@ try {
         throw "Could not resolve '${domain_name}' after $maxAttempts attempts. Check VNet DNS server points to the DC."
     }
 
+    Write-Step "Waiting for AD DS readiness on ${dc_private_ip} (LDAP + DC discovery)"
+    $readyAttempts = 40
+    $readyAttempt = 0
+    $dcReady = $false
+    while ($readyAttempt -lt $readyAttempts -and -not $dcReady) {
+        $readyAttempt++
+
+        $ldapUp = $false
+        try {
+            $ldapProbe = Test-NetConnection -ComputerName '${dc_private_ip}' -Port 389 -WarningAction SilentlyContinue
+            $ldapUp = [bool]$ldapProbe.TcpTestSucceeded
+        } catch {
+            $ldapUp = $false
+        }
+
+        $dcDiscoverable = $false
+        try {
+            & nltest.exe /dsgetdc:${domain_name} | Out-Null
+            if ($LASTEXITCODE -eq 0) {
+                $dcDiscoverable = $true
+            }
+        } catch {
+            $dcDiscoverable = $false
+        }
+
+        if ($ldapUp -and $dcDiscoverable) {
+            Write-Step "AD DS readiness confirmed on attempt $readyAttempt"
+            $dcReady = $true
+            break
+        }
+
+        Write-Host "AD readiness attempt $readyAttempt/$readyAttempts failed (LDAP=$ldapUp, Discoverable=$dcDiscoverable). Sleeping 15s."
+        Start-Sleep -Seconds 15
+    }
+
+    if (-not $dcReady) {
+        throw "DC readiness checks did not pass after $readyAttempts attempts."
+    }
+
     # ---- Build credential and join ------------------------------------------
     $secPwd = ConvertTo-SecureString '${admin_password}' -AsPlainText -Force
     $upn    = '${admin_username}@${domain_name}'
     $cred   = New-Object System.Management.Automation.PSCredential($upn, $secPwd)
-    $domainDn = ([ADSI]"LDAP://RootDSE").defaultNamingContext
+    $domainDn = ('${domain_name}'.Split('.') | ForEach-Object { "DC=$_" }) -join ','
     $scoutServersOuPath = "OU=${scout_servers_ou_name},OU=${scout_ou_root_name},$domainDn"
 
     Write-Step "Joining domain '${domain_name}' as '$upn' into '$scoutServersOuPath'"
-    $joinAttempts = 10
+    $joinAttempts = 20
     $joinAttempt = 0
     $joined = $false
     $lastError = $null

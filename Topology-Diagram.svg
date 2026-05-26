@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920">
+  <defs>
+    <style>
+      .title{font:700 34px Segoe UI,Arial,sans-serif; fill:#0b3a66}
+      .sub{font:600 20px Segoe UI,Arial,sans-serif; fill:#0b3a66}
+      .txt{font:400 16px Segoe UI,Arial,sans-serif; fill:#1f2937}
+      .small{font:400 14px Segoe UI,Arial,sans-serif; fill:#1f2937}
+      .box{fill:#f8fafc;stroke:#5b7083;stroke-width:2;rx:12}
+      .group{fill:#f1f5f9;stroke:#94a3b8;stroke-width:2;rx:14}
+      .azure{fill:#ecfeff;stroke:#0891b2;stroke-width:2;rx:16}
+    </style>
+  </defs>
+
+  <rect x="40" y="30" width="1520" height="860" class="azure"/>
+  <text x="70" y="72" class="title">ELUX Lab Topology (Simple View)</text>
+  <text x="70" y="104" class="small">No arrows. Each box shows domain name, IP address, and purpose.</text>
+
+  <rect x="90" y="140" width="1410" height="720" class="group"/>
+  <text x="115" y="174" class="sub">Azure - rg-elux-lab / vnet-elux-lab (10.10.0.0/24)</text>
+
+  <rect x="150" y="230" width="370" height="250" class="box"/>
+  <text x="175" y="270" class="sub">elux-DC01</text>
+  <text x="175" y="305" class="txt">Domain: vdeluxlab.local</text>
+  <text x="175" y="338" class="txt">IP: 10.10.0.74</text>
+  <text x="175" y="371" class="txt">Purpose: Domain Controller</text>
+  <text x="175" y="404" class="small">DNS, AD DS, ADCS</text>
+
+  <rect x="615" y="230" width="370" height="250" class="box"/>
+  <text x="640" y="270" class="sub">elux-Scout01</text>
+  <text x="640" y="305" class="txt">Domain: vdeluxlab.local</text>
+  <text x="640" y="338" class="txt">IP: 10.10.0.84</text>
+  <text x="640" y="371" class="txt">Purpose: Scout host</text>
+  <text x="640" y="404" class="small">Domain-joined workload</text>
+
+  <rect x="1080" y="230" width="330" height="290" class="box"/>
+  <text x="1105" y="270" class="sub">elux-scoutGW01</text>
+  <text x="1105" y="305" class="txt">Domain: N/A</text>
+  <text x="1105" y="338" class="txt">Private IP: 10.10.0.138</text>
+  <text x="1105" y="371" class="txt">Public IP: 20.117.101.211</text>
+  <text x="1105" y="404" class="txt">Purpose: External gateway</text>
+  <text x="1105" y="437" class="small">FQDN: scout-gw-vdesk-lab01.uksouth.cloudapp.azure.com</text>
+
+  <text x="150" y="570" class="sub">Access Summary</text>
+  <rect x="150" y="595" width="1220" height="150" class="box"/>
+  <text x="180" y="635" class="txt">Admin source: 14.142.9.2/32</text>
+  <text x="180" y="670" class="txt">RDP: Windows VMs only</text>
+  <text x="180" y="705" class="txt">SSH: Gateway only</text>
+  <text x="640" y="635" class="txt">Ports: 3389, 22, 443, 80</text>
+  <text x="640" y="670" class="txt">Domain: vdeluxlab.local</text>
+  <text x="640" y="705" class="txt">NetBIOS: VDELUXLAB</text>
+
+  <text x="90" y="875" class="small">Generated: 2026-05-26 | Source: Handover.md</text>
+</svg>

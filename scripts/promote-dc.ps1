@@ -139,7 +139,7 @@ function Invoke-WithRetry {
                 throw "$StepName failed after $MaxAttempts attempts. Last error: $($_.Exception.Message)"
             }
 
-            Write-Host "WARN: $StepName attempt $attempt/$MaxAttempts failed: $($_.Exception.Message). Sleeping ${SleepSeconds}s."
+            Write-Host "WARN: $StepName attempt $attempt/$MaxAttempts failed: $($_.Exception.Message). Sleeping $($SleepSeconds)s."
             Start-Sleep -Seconds $SleepSeconds
         }
     }
@@ -191,16 +191,35 @@ try {
 
         # -NoRebootOnCompletion lets us control the reboot; the extension will
         # reboot the VM and resume after.
-        Install-ADDSForest `
-            -DomainName '${domain_name}' `
-            -DomainNetbiosName '${netbios_name}' `
-            -DomainMode 'WinThreshold' `
-            -ForestMode 'WinThreshold' `
-            -InstallDns:$true `
-            -SafeModeAdministratorPassword $dsrmSecure `
-            -NoRebootOnCompletion:$true `
-            -Force:$true `
-            -ErrorAction Stop | Out-Null
+        try {
+            Install-ADDSForest `
+                -DomainName '${domain_name}' `
+                -DomainNetbiosName '${netbios_name}' `
+                -DomainMode 'WinThreshold' `
+                -ForestMode 'WinThreshold' `
+                -InstallDns:$true `
+                -SafeModeAdministratorPassword $dsrmSecure `
+                -NoRebootOnCompletion:$true `
+                -Force:$true `
+                -ErrorAction Stop | Out-Null
+        }
+        catch {
+            $msg = $_.Exception.Message
+            if ($msg -match 'needs to be restarted|Role change is in progress') {
+                Write-Step "A reboot is required before AD DS promotion can continue. Scheduling second pass."
+
+                if ([string]::IsNullOrWhiteSpace($PSCommandPath) -or -not (Test-Path -LiteralPath $PSCommandPath)) {
+                    throw 'Unable to determine the persisted script path for the post-reboot DC bootstrap pass.'
+                }
+
+                Register-SecondPassTask -ScriptPath $PSCommandPath
+                shutdown.exe /r /t 10 /c "Pre-promotion reboot for AD DS prerequisites" | Out-Null
+                Stop-Transcript | Out-Null
+                exit 0
+            }
+
+            throw
+        }
 
         if ([string]::IsNullOrWhiteSpace($PSCommandPath) -or -not (Test-Path -LiteralPath $PSCommandPath)) {
             throw 'Unable to determine the persisted script path for the post-reboot DC bootstrap pass.'
