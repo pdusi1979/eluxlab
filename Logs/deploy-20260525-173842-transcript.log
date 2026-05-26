@@ -1,0 +1,30 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260525173842
+Username: WIPRO\DUSI
+RunAs User: WIPRO\DUSI
+Configuration Name: 
+Machine: L-156237887 (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\dusi\AppData\Local\Programs\Microsoft VS Code\0958016b2a\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 7612
+PSVersion: 5.1.26100.8457
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8457
+BuildVersion: 10.0.26100.8457
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[2026-05-25 17:38:42] === Azure Auth + Terraform Helper ===
+[2026-05-25 17:38:42] Run ID: 20260525-173842
+[2026-05-25 17:38:42] Log file: D:\elux-lab\Logs\deploy-20260525-173842.log
+[2026-05-25 17:38:42] Transcript: D:\elux-lab\Logs\deploy-20260525-173842-transcript.log
+[2026-05-25 17:39:13] Signing in to Azure tenant e24b2132-5bb0-4965-ac7a-82ef0885529b
+[2026-05-25 17:39:13] Azure login: az login --tenant e24b2132-5bb0-4965-ac7a-82ef0885529b --use-device-code
+PS>TerminatingError(az.cmd): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: To sign in, use a web browser to open the page https://login.microsoft.com/device and enter the code NC97K36YT to authenticate."
+>> TerminatingError(): "The pipeline has been stopped."
+**********************
+Windows PowerShell transcript end
+End time: 20260525173925
+**********************

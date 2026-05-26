@@ -1,0 +1,3 @@
+Status: FAILED
+Reason: Terraform init (attempt 3/3) failed with exit code 1.
+Log file: D:\elux-lab\Logs\deploy-20260525-205205.log

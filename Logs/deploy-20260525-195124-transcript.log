@@ -1,0 +1,24 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260525195124
+Username: WIPRO\DUSI
+RunAs User: WIPRO\DUSI
+Configuration Name: 
+Machine: L-156237887 (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\dusi\AppData\Local\Programs\Microsoft VS Code\f6cfa2ea24\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 9052
+PSVersion: 5.1.26100.8457
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8457
+BuildVersion: 10.0.26100.8457
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[2026-05-25 19:51:24] === Azure Auth + Terraform Helper ===
+[2026-05-25 19:51:25] Run ID: 20260525-195124
+[2026-05-25 19:51:26] Log file: D:\elux-lab\Logs\deploy-20260525-195124.log
+[2026-05-25 19:51:26] Transcript: D:\elux-lab\Logs\deploy-20260525-195124-transcript.log
+[2026-05-25 19:54:33] Using existing Azure CLI authenticated session.
+[2026-05-25 19:54:33] Set Azure subscription: az account set --subscription 5cbff02e-7eb5-44ae-ace9-b40c18bfd588

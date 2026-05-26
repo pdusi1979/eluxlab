@@ -1,0 +1,3 @@
+Status: FAILED
+Reason: [31m???[0m[0m
+Log file: D:\elux-lab\Logs\deploy-20260525-174341.log

@@ -1,0 +1,3 @@
+Status: FAILED
+Reason: Terraform init (attempt 3/3) failed while running native command. See log for details.
+Log file: D:\elux-lab\Logs\deploy-20260525-202204.log

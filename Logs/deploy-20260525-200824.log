@@ -1,0 +1,6 @@
+[2026-05-25 20:08:25] === Azure Auth + Terraform Helper ===
+[2026-05-25 20:08:26] Run ID: 20260525-200824
+[2026-05-25 20:08:26] Log file: D:\elux-lab\Logs\deploy-20260525-200824.log
+[2026-05-25 20:08:26] Transcript: D:\elux-lab\Logs\deploy-20260525-200824-transcript.log
+[2026-05-25 20:10:06] Signing in to Azure tenant e24b2132-5bb0-4965-ac7a-82ef0885529b
+[2026-05-25 20:10:07] Azure login: az login --tenant e24b2132-5bb0-4965-ac7a-82ef0885529b --use-device-code

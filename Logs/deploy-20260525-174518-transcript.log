@@ -1,0 +1,51 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260525174518
+Username: WIPRO\DUSI
+RunAs User: WIPRO\DUSI
+Configuration Name: 
+Machine: L-156237887 (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\dusi\AppData\Local\Programs\Microsoft VS Code\0958016b2a\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 27500
+PSVersion: 5.1.26100.8457
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8457
+BuildVersion: 10.0.26100.8457
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[2026-05-25 17:45:18] === Azure Auth + Terraform Helper ===
+[2026-05-25 17:45:18] Run ID: 20260525-174518
+[2026-05-25 17:45:18] Log file: D:\elux-lab\Logs\deploy-20260525-174518.log
+[2026-05-25 17:45:18] Transcript: D:\elux-lab\Logs\deploy-20260525-174518-transcript.log
+[2026-05-25 17:45:45] Using existing Azure CLI authenticated session.
+[2026-05-25 17:45:45] Set Azure subscription: az account set --subscription 5cbff02e-7eb5-44ae-ace9-b40c18bfd588
+[2026-05-25 17:45:55] Show Azure context: az account show --query {subscriptionName:name,subscriptionId:id,tenantId:tenantId,user:user.name} -o table
+SubscriptionName             SubscriptionId                        TenantId                              User
+---------------------------  ------------------------------------  ------------------------------------  -----------------------------------------------------
+VirtuaDesk Cloud Automation  5cbff02e-7eb5-44ae-ace9-b40c18bfd588  e24b2132-5bb0-4965-ac7a-82ef0885529b  PraveenDusi@virtuadeskcloudautomation.onmicrosoft.com
+[2026-05-25 17:46:04] Terraform init: terraform init
+[0m[1mInitializing the backend...[0m
+[0m[1mInitializing provider plugins...[0m
+- Finding hashicorp/tls versions matching "~> 4.0"...
+- Finding hashicorp/azurerm versions matching "~> 3.110"...
+- Finding hashicorp/random versions matching "~> 3.6"...
+- Installing hashicorp/tls v4.3.0...
+- Installing hashicorp/azurerm v3.117.1...
+- Installed hashicorp/azurerm v3.117.1 (signed by HashiCorp)
+- Installing hashicorp/random v3.9.0...
+>> TerminatingError(terraform.exe): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: [31mΓò╖[0m[0m"
+>> TerminatingError(terraform.exe): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: [31mΓò╖[0m[0m"
+[2026-05-25 17:46:27] FAILED: [31mΓò╖[0m[0m
+[2026-05-25 17:46:27] at Invoke-LoggedCommand, D:\elux-lab\scripts\auth-and-deploy.ps1: line 56
+at <ScriptBlock>, D:\elux-lab\scripts\auth-and-deploy.ps1: line 311
+at <ScriptBlock>, <No file>: line 1
+
+Failure summary saved: D:\elux-lab\Logs\deploy-20260525-174518.summary.txt
+Detailed log: D:\elux-lab\Logs\deploy-20260525-174518.log
+**********************
+Windows PowerShell transcript end
+End time: 20260525174627
+**********************

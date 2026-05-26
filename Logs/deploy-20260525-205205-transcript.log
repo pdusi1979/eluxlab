@@ -1,0 +1,124 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260525205205
+Username: WIPRO\DUSI
+RunAs User: WIPRO\DUSI
+Configuration Name: 
+Machine: L-156237887 (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\dusi\AppData\Local\Programs\Microsoft VS Code\f6cfa2ea24\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 36024
+PSVersion: 5.1.26100.8457
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8457
+BuildVersion: 10.0.26100.8457
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[2026-05-25 20:52:05] === Azure Auth + Terraform Helper ===
+[2026-05-25 20:52:05] Run ID: 20260525-205205
+[2026-05-25 20:52:05] Log file: D:\elux-lab\Logs\deploy-20260525-205205.log
+[2026-05-25 20:52:05] Transcript: D:\elux-lab\Logs\deploy-20260525-205205-transcript.log
+[2026-05-25 20:53:37] Using existing Azure CLI authenticated session.
+[2026-05-25 20:53:37] Set Azure subscription: az account set --subscription 5cbff02e-7eb5-44ae-ace9-b40c18bfd588
+[2026-05-25 20:53:42] Show Azure context: az account show --query {subscriptionName:name,subscriptionId:id,tenantId:tenantId,user:user.name} -o table
+SubscriptionName             SubscriptionId                        TenantId                              User
+---------------------------  ------------------------------------  ------------------------------------  -----------------------------------------------------
+VirtuaDesk Cloud Automation  5cbff02e-7eb5-44ae-ace9-b40c18bfd588  e24b2132-5bb0-4965-ac7a-82ef0885529b  PraveenDusi@virtuadeskcloudautomation.onmicrosoft.com
+[2026-05-25 20:53:48] Terraform init (attempt 1/3): terraform init -no-color
+Initializing the backend...
+Initializing provider plugins...
+- Finding hashicorp/azurerm versions matching "~> 3.110"...
+- Finding hashicorp/random versions matching "~> 3.6"...
+- Finding hashicorp/tls versions matching "~> 4.0"...
+- Installing hashicorp/azurerm v3.117.1...
+- Installed hashicorp/azurerm v3.117.1 (signed by HashiCorp)
+- Installing hashicorp/random v3.9.0...
+- Installing hashicorp/tls v4.3.0...
+terraform.exe :
+At D:\elux-lab\scripts\auth-and-deploy.ps1:60 char:9
++         & $FilePath @Arguments 2>&1 | Tee-Object -FilePath $script:Lo ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Error: Failed to install provider
+
+Error while installing hashicorp/random v3.9.0: releases.hashicorp.com:
+unexpected EOF
+
+Error: Failed to install provider
+
+Error while installing hashicorp/tls v4.3.0: releases.hashicorp.com:
+unexpected EOF
+PS>TerminatingError(): "Terraform init (attempt 1/3) failed with exit code 1."
+[2026-05-25 20:54:12] Terraform init attempt 1 failed. Retrying in 15 seconds.
+[2026-05-25 20:54:27] Terraform init (attempt 2/3): terraform init -no-color
+Initializing the backend...
+Initializing provider plugins...
+- Finding hashicorp/azurerm versions matching "~> 3.110"...
+- Finding hashicorp/random versions matching "~> 3.6"...
+- Finding hashicorp/tls versions matching "~> 4.0"...
+- Installing hashicorp/azurerm v3.117.1...
+- Installed hashicorp/azurerm v3.117.1 (signed by HashiCorp)
+- Installing hashicorp/random v3.9.0...
+- Installing hashicorp/tls v4.3.0...
+terraform.exe :
+At D:\elux-lab\scripts\auth-and-deploy.ps1:60 char:9
++         & $FilePath @Arguments 2>&1 | Tee-Object -FilePath $script:Lo ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Error: Failed to install provider
+
+Error while installing hashicorp/random v3.9.0: releases.hashicorp.com:
+unexpected EOF
+
+Error: Failed to install provider
+
+Error while installing hashicorp/tls v4.3.0: releases.hashicorp.com:
+unexpected EOF
+PS>TerminatingError(): "Terraform init (attempt 2/3) failed with exit code 1."
+[2026-05-25 20:54:45] Terraform init attempt 2 failed. Retrying in 15 seconds.
+[2026-05-25 20:55:00] Terraform init (attempt 3/3): terraform init -no-color
+Initializing the backend...
+Initializing provider plugins...
+- Finding hashicorp/azurerm versions matching "~> 3.110"...
+- Finding hashicorp/random versions matching "~> 3.6"...
+- Finding hashicorp/tls versions matching "~> 4.0"...
+- Installing hashicorp/random v3.9.0...
+- Installing hashicorp/tls v4.3.0...
+- Installing hashicorp/azurerm v3.117.1...
+- Installed hashicorp/azurerm v3.117.1 (signed by HashiCorp)
+terraform.exe :
+At D:\elux-lab\scripts\auth-and-deploy.ps1:60 char:9
++         & $FilePath @Arguments 2>&1 | Tee-Object -FilePath $script:Lo ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Error: Failed to install provider
+
+Error while installing hashicorp/random v3.9.0: releases.hashicorp.com:
+unexpected EOF
+
+Error: Failed to install provider
+
+Error while installing hashicorp/tls v4.3.0: releases.hashicorp.com:
+unexpected EOF
+PS>TerminatingError(): "Terraform init (attempt 3/3) failed with exit code 1."
+>> TerminatingError(): "Terraform init (attempt 3/3) failed with exit code 1."
+[2026-05-25 20:55:17] FAILED: Terraform init (attempt 3/3) failed with exit code 1.
+[2026-05-25 20:55:17] at Invoke-LoggedCommand, D:\elux-lab\scripts\auth-and-deploy.ps1: line 71
+at Invoke-LoggedCommandWithRetry, D:\elux-lab\scripts\auth-and-deploy.ps1: line 117
+at <ScriptBlock>, D:\elux-lab\scripts\auth-and-deploy.ps1: line 362
+at <ScriptBlock>, <No file>: line 1
+
+Failure summary saved: D:\elux-lab\Logs\deploy-20260525-205205.summary.txt
+Detailed log: D:\elux-lab\Logs\deploy-20260525-205205.log
+**********************
+Windows PowerShell transcript end
+End time: 20260525205518
+**********************

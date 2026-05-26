@@ -1,0 +1,6 @@
+[2026-05-25 19:51:24] === Azure Auth + Terraform Helper ===
+[2026-05-25 19:51:25] Run ID: 20260525-195124
+[2026-05-25 19:51:26] Log file: D:\elux-lab\Logs\deploy-20260525-195124.log
+[2026-05-25 19:51:26] Transcript: D:\elux-lab\Logs\deploy-20260525-195124-transcript.log
+[2026-05-25 19:54:33] Using existing Azure CLI authenticated session.
+[2026-05-25 19:54:33] Set Azure subscription: az account set --subscription 5cbff02e-7eb5-44ae-ace9-b40c18bfd588

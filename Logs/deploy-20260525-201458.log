@@ -1,0 +1,10 @@
+[2026-05-25 20:14:58] === Azure Auth + Terraform Helper ===
+[2026-05-25 20:14:58] Run ID: 20260525-201458
+[2026-05-25 20:14:58] Log file: D:\elux-lab\Logs\deploy-20260525-201458.log
+[2026-05-25 20:14:58] Transcript: D:\elux-lab\Logs\deploy-20260525-201458-transcript.log
+[2026-05-25 20:16:10] Signing in to Azure tenant e24b2132-5bb0-4965-ac7a-82ef0885529b
+[2026-05-25 20:16:10] Azure login: az login --tenant e24b2132-5bb0-4965-ac7a-82ef0885529b
+[2026-05-25 20:21:06] FAILED: Azure login failed while running native command. See log for details.
+[2026-05-25 20:21:06] at Invoke-LoggedCommand, D:\elux-lab\scripts\auth-and-deploy.ps1: line 61
+at <ScriptBlock>, D:\elux-lab\scripts\auth-and-deploy.ps1: line 334
+at <ScriptBlock>, <No file>: line 1

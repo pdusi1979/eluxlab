@@ -1,0 +1,37 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260525201458
+Username: WIPRO\DUSI
+RunAs User: WIPRO\DUSI
+Configuration Name: 
+Machine: L-156237887 (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\dusi\AppData\Local\Programs\Microsoft VS Code\f6cfa2ea24\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 31976
+PSVersion: 5.1.26100.8457
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8457
+BuildVersion: 10.0.26100.8457
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[2026-05-25 20:14:58] === Azure Auth + Terraform Helper ===
+[2026-05-25 20:14:58] Run ID: 20260525-201458
+[2026-05-25 20:14:58] Log file: D:\elux-lab\Logs\deploy-20260525-201458.log
+[2026-05-25 20:14:58] Transcript: D:\elux-lab\Logs\deploy-20260525-201458-transcript.log
+[2026-05-25 20:16:10] Signing in to Azure tenant e24b2132-5bb0-4965-ac7a-82ef0885529b
+[2026-05-25 20:16:10] Azure login: az login --tenant e24b2132-5bb0-4965-ac7a-82ef0885529b
+PS>TerminatingError(az.cmd): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: WARNING: Select the account you want to log in with. For more information on login with Azure CLI, see https://go.microsoft.com/fwlink/?linkid=2271136"
+>> TerminatingError(): "Azure login failed while running native command. See log for details."
+[2026-05-25 20:21:06] FAILED: Azure login failed while running native command. See log for details.
+[2026-05-25 20:21:06] at Invoke-LoggedCommand, D:\elux-lab\scripts\auth-and-deploy.ps1: line 61
+at <ScriptBlock>, D:\elux-lab\scripts\auth-and-deploy.ps1: line 334
+at <ScriptBlock>, <No file>: line 1
+
+Failure summary saved: D:\elux-lab\Logs\deploy-20260525-201458.summary.txt
+Detailed log: D:\elux-lab\Logs\deploy-20260525-201458.log
+**********************
+Windows PowerShell transcript end
+End time: 20260525202106
+**********************
