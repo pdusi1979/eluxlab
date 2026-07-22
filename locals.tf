@@ -16,10 +16,10 @@ locals {
   snet_dmz      = "snet-dmz"
   nsg_mgmt      = "nsg-mgmt"
   nsg_dmz       = "nsg-dmz"
-  pip_gw_name   = "pip-${local.name_prefix}-sgw"
+  pip_gw_name   = "pip-${local.name_prefix}-sgw-01"
   vm_dc_name    = "elux-DC01"
   vm_scout_name = "elux-Scout01"
-  vm_sgw_name   = "elux-scoutGW01"
+  vm_sgw_name   = "elux-scoutgw-01"
 
   # CIDRs derived from the VNet space — split into two equal subnets.
   # With /24 VNet this yields two /26 subnets (good for a compact lab).
@@ -29,7 +29,7 @@ locals {
   # Static IPs — using cidrhost so they track the CIDR if you change it.
   ip_dc    = cidrhost(local.snet_mgmt_cidr, 10) # .10
   ip_scout = cidrhost(local.snet_mgmt_cidr, 20) # .20
-  ip_sgw   = cidrhost(local.snet_dmz_cidr, 10)  # .10
+  ip_sgw   = "10.10.0.140"
 
   # Choose user-supplied password or generated one.
   effective_admin_password = coalesce(var.admin_password, random_password.admin.result)

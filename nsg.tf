@@ -126,6 +126,21 @@ resource "azurerm_network_security_rule" "dmz_allow_ssh" {
   network_security_group_name = azurerm_network_security_group.dmz.name
 }
 
+# SSH to gateway from internal management servers (DC and Scout).
+resource "azurerm_network_security_rule" "dmz_allow_ssh_from_mgmt_servers" {
+  name                         = "AllowSshFromMgmtServers"
+  priority                     = 210
+  direction                    = "Inbound"
+  access                       = "Allow"
+  protocol                     = "Tcp"
+  source_port_range            = "*"
+  destination_port_range       = "22"
+  source_address_prefixes      = [local.ip_dc, local.ip_scout]
+  destination_address_prefix   = "*"
+  resource_group_name          = azurerm_resource_group.this.name
+  network_security_group_name  = azurerm_network_security_group.dmz.name
+}
+
 # Gateway needs to reach Scout server on TCP 7220 inside the VNet.
 resource "azurerm_network_security_rule" "dmz_allow_vnet_out" {
   name                        = "AllowVnetOutbound"

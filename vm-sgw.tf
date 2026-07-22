@@ -32,13 +32,9 @@ resource "azurerm_linux_virtual_machine" "sgw" {
   network_interface_ids = [azurerm_network_interface.sgw.id]
   tags                  = var.tags
 
-  # Password auth disabled — only SSH key.
-  disable_password_authentication = true
-
-  admin_ssh_key {
-    username   = var.admin_username
-    public_key = file(pathexpand(var.ssh_public_key_path))
-  }
+  # Password authentication enabled (SSH key not required).
+  disable_password_authentication = false
+  admin_password                  = var.admin_password
 
   source_image_reference {
     publisher = "Canonical"
@@ -62,10 +58,6 @@ resource "azurerm_linux_virtual_machine" "sgw" {
   }
 
   lifecycle {
-    precondition {
-      condition     = fileexists(pathexpand(var.ssh_public_key_path))
-      error_message = "SSH public key not found. Generate one with: ssh-keygen -t rsa -b 4096"
-    }
     precondition {
       condition     = fileexists("${path.module}/scripts/install-sgw.sh")
       error_message = "scripts/install-sgw.sh not found."
