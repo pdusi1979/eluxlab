@@ -145,9 +145,12 @@ $v = "echo '--- SERVICE ---'; " +
 
 AzRun "Verify" $v
 
+$currentPublicIp = az vm show -d -g $ResourceGroup -n $VmName --query "publicIps" -o tsv 2>$null
+if (-not $currentPublicIp) { $currentPublicIp = "<unknown>" }
+
 Write-Host ""
 Write-Host "=======================================================" -ForegroundColor Green
 Write-Host " Run complete!"                                         -ForegroundColor Green
-Write-Host " SSH : ssh labadmin@51.105.26.99"                      -ForegroundColor Green
+Write-Host " SSH : ssh labadmin@$currentPublicIp"                  -ForegroundColor Green
 Write-Host " URL : https://$Fqdn"                                  -ForegroundColor Green
 Write-Host "=======================================================" -ForegroundColor Green
